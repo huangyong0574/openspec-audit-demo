@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Spec-to-Production Audit Console</title>
+  <meta name="description" content="一个 OpenSpec Change 从承诺到运行验收的可复算审计案卷。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+  THESIS: 这是一份可操作的飞行记录器案卷，拒绝普通 SaaS 指标卡墙。
+  OWN-WORLD: 冷纸、枪灰、细工程规则线；安全橙只标记锁定承诺与当前证据。
+  STORY: 使用者先确认四个锚点，再沿证据脊柱审查门禁、时间、失败、原因与改进。
+  FIRST VIEWPORT: 深色 Change Passport 固定在顶部，下方直接呈现认知透镜、Gate 与连续证据链。
+  FORM: 单页 Operate 控制台；Flight Recorder Docket 方向；时间轨与右侧证据检查器承载下钻。
+  -->
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="passport" aria-label="Change Passport">
+    <div class="passport__identity">
+      <div class="product-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <p class="passport__kicker">Spec-to-Production Audit Console</p>
+        <div class="passport__title-row">
+          <h1 id="change-title">等待审计数据</h1>
+          <span id="change-status" class="status-badge status-badge--pending">Pending</span>
+        </div>
+        <p id="change-meta" class="passport__meta">Change ID · Owner · Risk</p>
+      </div>
+    </div>
+    <div class="passport__actions">
+      <label class="change-picker" for="change-select">
+        <span>Change</span>
+        <select id="change-select" aria-label="选择 Change"></select>
+      </label>
+      <button id="export-json" class="button button--commit" type="button">导出证据 JSON</button>
+    </div>
+    <dl class="anchor-strip" aria-label="不可变锚点">
+      <div class="anchor" data-anchor="spec">
+        <dt>Spec Digest</dt>
+        <dd><button class="hash-copy" data-value="" type="button" aria-label="复制 Spec Digest"><code id="spec-digest">待载入</code></button></dd>
+      </div>
+      <div class="anchor" data-anchor="commit">
+        <dt>Commit OID</dt>
+        <dd><button class="hash-copy" data-value="" type="button" aria-label="复制 Commit OID"><code id="commit-oid">待载入</code></button></dd>
+      </div>
+      <div class="anchor" data-anchor="artifact">
+        <dt>Artifact Digest</dt>
+        <dd><button class="hash-copy" data-value="" type="button" aria-label="复制 Artifact Digest"><code id="artifact-digest">待载入</code></button></dd>
+      </div>
+      <div class="anchor" data-anchor="deployment">
+        <dt>Deployment ID</dt>
+        <dd><button class="hash-copy" data-value="" type="button" aria-label="复制 Deployment ID"><code id="deployment-id">待载入</code></button></dd>
+      </div>
+    </dl>
+  </header>
+
+  <div id="data-mode-banner" class="data-banner" role="status" hidden></div>
+
+  <nav class="lens-bar" aria-label="分析主线">
+    <p>认知主线</p>
+    <div id="lens-buttons" class="lens-bar__buttons"></div>
+    <p id="last-rendered" class="lens-bar__freshness">Rendered · 待载入</p>
+  </nav>
+
+  <main id="main-content" class="console-shell">
+    <section id="govern-section" class="section section--govern" data-lens="review">
+      <div class="section-heading">
+        <div>
+          <p class="section-heading__domain">Govern</p>
+          <h2>门禁不是状态，而是绑定版本的决定</h2>
+        </div>
+        <p id="gate-summary" class="section-heading__summary">0 / 7 passed</p>
+      </div>
+      <ol id="gate-rail" class="gate-rail" aria-label="治理门禁"></ol>
+    </section>
+
+    <section id="map-section" class="section section--map" data-lens="observe verify">
+      <div class="section-heading">
+        <div>
+          <p class="section-heading__domain">Map</p>
+          <h2>Change → Spec → Code → Test → Artifact → Deployment</h2>
+        </div>
+        <p id="trace-summary" class="section-heading__summary">Trace · 待载入</p>
+      </div>
+      <div class="spine-viewport" aria-label="交付证据链">
+        <ol id="evidence-spine" class="evidence-spine"></ol>
+        <div class="eval-track">
+          <div class="eval-track__label">
+            <span>Evals</span>
+            <small>承诺 → 候选 → 制品 → 运行</small>
+          </div>
+          <div id="eval-runs" class="eval-track__runs"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="analysis-grid">
+      <section id="measure-section" class="section section--measure" data-lens="verify">
+        <div class="section-heading">
+          <div>
+            <p class="section-heading__domain">Measure</p>
+            <h2>时间与质量必须可以复算</h2>
+          </div>
+        </div>
+        <dl id="metric-board" class="metric-board"></dl>
+        <div class="segment-calculator">
+          <div class="segment-calculator__heading">
+            <h3>任意对段计算</h3>
+            <p>自然时间 · selected Event IDs · Asia/Shanghai</p>
+          </div>
+          <div class="segment-calculator__controls">
+            <label>起点事件<select id="segment-from"></select></label>
+            <span aria-hidden="true">→</span>
+            <label>终点事件<select id="segment-to"></select></label>
+          </div>
+          <output id="segment-result" class="segment-result" aria-live="polite">
+            <strong>待选择</strong><span>请选择两个事件</span>
+          </output>
+          <div id="segment-quality" class="segment-quality" aria-label="所选区段质量指标"></div>
+          <details id="segment-basis" class="calculation-basis">
+            <summary>查看计算依据</summary>
+            <pre></pre>
+          </details>
+        </div>
+      </section>
+
+      <section id="manage-section" class="section section--manage" data-lens="cause improve">
+        <div class="section-heading">
+          <div>
+            <p class="section-heading__domain">Manage</p>
+            <h2>失败、原因、整改与复验都保留</h2>
+          </div>
+          <p id="finding-summary" class="section-heading__summary">0 findings</p>
+        </div>
+        <div id="findings-list" class="findings-list"></div>
+        <div class="source-coverage">
+          <div class="source-coverage__heading">
+            <h3>Source coverage</h3>
+            <p>未收到记录不等于没有失败</p>
+          </div>
+          <ul id="source-coverage-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <section id="ledger-section" class="section section--ledger" data-lens="observe review verify cause improve">
+      <div class="section-heading section-heading--ledger">
+        <div>
+          <p class="section-heading__domain">All Events</p>
+          <h2>追加式审计事件账本</h2>
+        </div>
+        <p id="integrity-status" class="section-heading__summary">Integrity · 待载入</p>
+      </div>
+      <div class="ledger-toolbar" role="search">
+        <label class="search-field">
+          <span class="sr-only">搜索事件</span>
+          <input id="event-search" type="search" placeholder="搜索事件、对象、Actor 或摘要">
+        </label>
+        <label>
+          <span class="sr-only">按结果筛选</span>
+          <select id="result-filter">
+            <option value="all">全部结果</option>
+            <option value="passed">Passed</option>
+            <option value="failed">Failed</option>
+            <option value="observed">Observed</option>
+          </select>
+        </label>
+        <p id="event-count">0 events</p>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="审计事件表，可横向滚动">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">发生时间</th>
+              <th scope="col">事件</th>
+              <th scope="col">对象 / 摘要</th>
+              <th scope="col">Actor</th>
+              <th scope="col">结果</th>
+              <th scope="col">证据</th>
+            </tr>
+          </thead>
+          <tbody id="event-rows"></tbody>
+        </table>
+      </div>
+      <div id="empty-events" class="empty-state" hidden>
+        <strong>没有匹配的事件</strong>
+        <span>清除搜索或结果筛选后再查看。</span>
+      </div>
+    </section>
+  </main>
+
+  <aside id="evidence-inspector" class="inspector" role="dialog" aria-modal="true" aria-labelledby="inspector-title" aria-hidden="true">
+    <div class="inspector__header">
+      <div>
+        <p>Evidence Inspector</p>
+        <h2 id="inspector-title">证据详情</h2>
+      </div>
+      <button id="close-inspector" class="icon-button" type="button" aria-label="关闭证据详情">×</button>
+    </div>
+    <div id="inspector-body" class="inspector__body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="audit-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

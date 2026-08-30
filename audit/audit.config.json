@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "consolePath": "audit-console",
+  "requiredMilestones": [
+    "CHANGE_CREATED",
+    "SPEC_APPROVED",
+    "COMMIT_LOCKED",
+    "EVAL_COMPLETED",
+    "ARTIFACT_LOCKED",
+    "PROD_DEPLOYED",
+    "PROD_ACCEPTED"
+  ],
+  "observationWindowHours": 24,
+  "maxCapturedOutputBytes": 32768,
+  "timezone": "Asia/Shanghai"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "openspec-audit-practice-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit:demo": "node audit/scripts/audit.mjs demo",
+    "audit:build": "node audit/scripts/audit.mjs build",
+    "audit:verify": "node audit/scripts/audit.mjs verify",
+    "audit:serve": "node audit/scripts/audit.mjs serve"
+  }
+}

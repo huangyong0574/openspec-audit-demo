@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+coverage/
+
+# Runtime evidence may contain internal URLs, logs, or secrets.
+audit/evidence/
+
+# Keep only the explicitly synthetic demo ledger in this public repository.
+audit/ledger/*.jsonl
+!audit/ledger/demo-minimal-loop.jsonl

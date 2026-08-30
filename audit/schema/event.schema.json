@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/openspec-audit/event.schema.json",
+  "title": "OpenSpec Audit Event",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "changeId",
+    "eventType",
+    "stage",
+    "occurredAt",
+    "recordedAt",
+    "actor",
+    "sourceSystem",
+    "object",
+    "result",
+    "evidence",
+    "anchors",
+    "attributes",
+    "correlationId",
+    "policyVersion",
+    "previousEventHash",
+    "eventHash"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "eventId": { "type": "string", "minLength": 1 },
+    "changeId": { "type": "string", "minLength": 1 },
+    "eventType": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+    "stage": { "type": "string", "minLength": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "recordedAt": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object",
+      "required": ["type", "id", "role"],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "sourceSystem": { "type": "string", "minLength": 1 },
+    "sourceEventId": { "type": ["string", "null"] },
+    "object": {
+      "type": "object",
+      "required": ["type", "ref", "digest"],
+      "properties": {
+        "type": { "type": "string" },
+        "ref": { "type": ["string", "null"] },
+        "digest": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "result": { "enum": ["observed", "passed", "failed"] },
+    "reasonCode": { "type": ["string", "null"] },
+    "message": { "type": "string" },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uri", "digest"],
+        "properties": {
+          "uri": { "type": "string" },
+          "digest": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "anchors": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
+    "attributes": { "type": "object", "additionalProperties": true },
+    "correlationId": { "type": "string" },
+    "causationId": { "type": ["string", "null"] },
+    "policyVersion": { "type": "string" },
+    "previousEventHash": { "type": ["string", "null"] },
+    "eventHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "additionalProperties": true
+}
+
